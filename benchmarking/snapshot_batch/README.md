@@ -13,7 +13,7 @@ From the repository root on an idle machine:
 
 The second command builds the release binary before starting measurements. Cargo, Python 3, FFmpeg, and FFprobe are required (`psutil` is optional for sampling RSS and process counts).
 
-The harness recursively scans `Test_Subs/FILM` and resolves `<FilmName>-en.srt` or `<FilmName>.srt` (including `Detour(1945).mp4` with `Detour-en.srt`). Films without matching subtitles are listed as excluded.
+The harness recursively scans `$VESTA_ROOT/Test_Subs/FILM` and resolves `<FilmName>-en.srt` or `<FilmName>.srt` (including `Detour(1945).mp4` with `Detour-en.srt`). Films without matching subtitles are listed as excluded.
 
 The default benchmark matrix evaluates, for each film:
 
@@ -69,4 +69,4 @@ To render SVG and PNG charts from a completed `results.json` file (requires `mat
 ./benchmarking/snapshot_batch/plot-results.sh /path/to/results/results.json
 ```
 
-See [`docs/BENCHMARK_NATIVE.md`](../../docs/BENCHMARK_NATIVE.md) for the recorded 480-generation A/B equivalence report.
+See [`docs/BENCHMARK_NATIVE.md`](https://github.com/vesta-learning/vesta/blob/main/docs/BENCHMARK_NATIVE.md) for the recorded 480-generation A/B equivalence report.

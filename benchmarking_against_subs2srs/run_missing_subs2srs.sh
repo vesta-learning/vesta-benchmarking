@@ -4,10 +4,10 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 cd "$REPO_ROOT"
 
 missing=(
-  "In.Bruges|Test_Subs/FILM/In.Bruges-en.srt|Test_Subs/FILM/In.Bruges-it.srt|Test_Subs/FILM/In.Bruges.mkv"
-  "Snatch|Test_Subs/FILM/Snatch-en.srt|Test_Subs/FILM/Snatch-it.srt|Test_Subs/FILM/Snatch.mp4"
-  "Uncut Gems|Test_Subs/FILM/Uncut Gems-en.srt|Test_Subs/FILM/Uncut Gems-it.srt|Test_Subs/FILM/Uncut Gems.mkv"
-  "Zootopia|Test_Subs/FILM/Zootopia-en.srt|Test_Subs/FILM/Zootopia-it.srt|Test_Subs/FILM/Zootopia.mkv"
+  "In.Bruges|$BENCH_MEDIA_DIR/In.Bruges-en.srt|$BENCH_MEDIA_DIR/In.Bruges-it.srt|$BENCH_MEDIA_DIR/In.Bruges.mkv"
+  "Snatch|$BENCH_MEDIA_DIR/Snatch-en.srt|$BENCH_MEDIA_DIR/Snatch-it.srt|$BENCH_MEDIA_DIR/Snatch.mp4"
+  "Uncut Gems|$BENCH_MEDIA_DIR/Uncut Gems-en.srt|$BENCH_MEDIA_DIR/Uncut Gems-it.srt|$BENCH_MEDIA_DIR/Uncut Gems.mkv"
+  "Zootopia|$BENCH_MEDIA_DIR/Zootopia-en.srt|$BENCH_MEDIA_DIR/Zootopia-it.srt|$BENCH_MEDIA_DIR/Zootopia.mkv"
 )
 
 timed_median() {

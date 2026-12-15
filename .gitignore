@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.directory
+*.log
+/docs/*.svg
+/docs/films/
+/docs/BENCHMARK_REPORT.md

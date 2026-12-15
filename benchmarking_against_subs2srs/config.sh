@@ -13,13 +13,16 @@
 # skipped with a warning. Drop new films into the folder and re-run — no config
 # edits needed. Each discovered entry uses the canonical format:
 #   "name|target_subs.srt|native_subs.srt|video_file"
-BENCH_MEDIA_DIR="${BENCH_MEDIA_DIR:-Test_Subs/FILM}"
+_cfg_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+VESTA_ROOT="${VESTA_ROOT:-$_cfg_repo_root/../vesta}"
+BENCH_MEDIA_DIR="${BENCH_MEDIA_DIR:-$VESTA_ROOT/Test_Subs/FILM}"
 BENCH_TARGET_LANG="${BENCH_TARGET_LANG:-en}"
 BENCH_NATIVE_LANG="${BENCH_NATIVE_LANG:-it}"
 
 # Populates TEST_MEDIA scanning $1/$BENCH_MEDIA_DIR ($1 = repo root).
 discover_test_media() {
   local root="$1" dir="$1/$BENCH_MEDIA_DIR"
+  if [[ "$BENCH_MEDIA_DIR" = /* ]]; then dir="$BENCH_MEDIA_DIR"; fi
   local srt title nat_srt video ext v entry claimed
   TEST_MEDIA=()
   [ -d "$dir" ] || { echo "⚠ media dir not found: $dir" >&2; return 0; }
@@ -67,7 +70,6 @@ discover_test_media() {
   return 0
 }
 
-_cfg_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 discover_test_media "$_cfg_repo_root"
 
 # ── Vesta variants ────────────────────────────────────────────────────────────
@@ -83,8 +85,8 @@ discover_test_media "$_cfg_repo_root"
 # With the two variants below, each film is timed as 5 series:
 #   subs2srs (TSV) · Vesta export TSV/APKG (max) · Vesta export TSV/APKG (1 core)
 vesta_VARIANTS=(
-  "max|target/release/vesta-flashcards|MAX"
-  "single|target/release/vesta-flashcards|1"
+  "max|$VESTA_ROOT/target/release/vesta-flashcards|MAX"
+  "single|$VESTA_ROOT/target/release/vesta-flashcards|1"
 )
 
 # Export formats to benchmark for Vesta (subs2srs only produces TSV).

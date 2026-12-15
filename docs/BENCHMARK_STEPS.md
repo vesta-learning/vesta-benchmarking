@@ -2,9 +2,9 @@
 
 ## Two scopes, two datasets
 
-The [native Rust A/B suite](BENCHMARK_NATIVE.md) isolates nearby snapshot batching
+The [native Rust A/B suite](https://github.com/vesta-learning/vesta/blob/main/docs/BENCHMARK_NATIVE.md) isolates nearby snapshot batching
 at byte-identical quality: audio + WebP + APKG, without video clips. The
-[subs2srs comparison](BENCHMARK_REPORT.md) measures full product pipelines,
+[subs2srs comparison](../benchmarking_against_subs2srs/results/summary.md) measures full product pipelines,
 including video clips, with their different encoding defaults and output counts.
 Do not combine these datasets or attribute the entire product speed ratio to
 one optimization. CPU worker limits are concurrent-process limits, not affinity.
@@ -37,7 +37,7 @@ Requires Rust/Cargo, Mono (`mcs` and `mono`), FFmpeg/FFprobe, Python 3 and
 Matplotlib (the report scripts prefer `.venv` when present). Install the native
 Tauri requirements only when building the desktop, not for these headless CLIs.
 
-Put `Film-en.srt`, `Film-it.srt` and the matching video in `Test_Subs/FILM/`.
+Put `Film-en.srt`, `Film-it.srt` and the matching video in `$VESTA_ROOT/Test_Subs/FILM/`.
 The script discovers complete pairs; media and non-public-domain subtitles
 remain local. `8 e mezzo.mp4` was excluded because subtitles were absent.
 

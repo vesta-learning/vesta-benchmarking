@@ -8,7 +8,7 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
-cd "$REPO_ROOT"
+cd "$VESTA_ROOT"
 
 need cargo
 need ffmpeg
