@@ -1,25 +1,38 @@
 # Vesta Benchmarking
 
-Reproduce the native snapshot batching A/B test and compare Vesta with subs2srs. Start with [Vesta](https://github.com/vesta-learning/vesta) and this repository checked out side by side.
+[![Vesta](https://img.shields.io/github/v/release/vesta-learning/vesta?label=Vesta)](https://github.com/vesta-learning/vesta/releases/latest) [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![subs2srs](https://img.shields.io/badge/subs2srs-C%23-7952b3)](benchmarking_against_subs2srs/subs2srs_source_code)
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat)](https://github.com/sponsors/pierspad) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee)](https://buymeacoffee.com/pierspad) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/pierspad)
+
+| Question | What runs | Where to look |
+|---|---|---|
+| Does batching snapshots change Vesta’s output or speed? | One Vesta Rust binary with batching off and on. Python checks note fields and MP3/WebP bytes before comparing times. | [Native A/B runner](benchmarking/snapshot_batch/README.md) |
+| How does Vesta compare with subs2srs? | Vesta and the original C# generation code driven by a [headless harness](benchmarking_against_subs2srs/subs2srs-headless). Their encoding defaults differ. | [Original subs2srs source](benchmarking_against_subs2srs/subs2srs_source_code/subs2srs) · [Results](benchmarking_against_subs2srs/results/summary.md) |
+
+## Quick start
+
+On Linux, install Git, Bash, stable Rust with Cargo, a C/C++ toolchain, pkg-config, OpenSSL development headers, FFmpeg with FFprobe, Mono with `mcs` and `mono`, and Python 3 with venv. The first build downloads Rust dependencies. The subs2srs sources are included.
 
 ```bash
 git clone https://github.com/vesta-learning/vesta.git
 git clone https://github.com/vesta-learning/vesta-benchmarking.git
 cd vesta-benchmarking
-./benchmarking/snapshot_batch/run-benchmark.sh --dry-run
+python3 -m venv .venv
+.venv/bin/python -m pip install matplotlib
+./smoke.sh
 ```
 
-Set `VESTA_ROOT` to an absolute checkout path for a different directory layout. Provide your own media under `$VESTA_ROOT/Test_Subs/FILM`. Neither the media nor private configuration is distributed here.
+The smoke test uses four subtitle cues from Vesta’s included Detour clip. Expect one verified native pair and five comparison rows, each with four audio clips, snapshots and videos. The script prints the result paths under `../vesta-benchmark-results/`. These tiny samples check correctness. Use repeated runs on longer media for speed measurements.
 
-- [Setup and measurement protocol](docs/BENCHMARK_STEPS.md)
-- [Native A/B runner](benchmarking/snapshot_batch/README.md)
-- [Full pipeline comparison](benchmarking_against_subs2srs/README.md) and [recorded results](benchmarking_against_subs2srs/results/summary.md)
+## Full measurements
+
+Set `VESTA_ROOT` to an absolute Vesta checkout path if the repositories are not siblings. Put matching video and subtitle files in Vesta’s `Test_Subs/FILM/`, for example `Film.mp4`, `Film-en.srt` and `Film-it.srt`. Run `./benchmarking/snapshot_batch/run-benchmark.sh --dry-run` to inspect the native matrix. Follow the [measurement protocol](docs/BENCHMARK_STEPS.md) and [subs2srs guide](benchmarking_against_subs2srs/README.md) for full runs. The full comparison rewrites the tracked results, so use a clean checkout.
 
 ## Contributing
 
 Include the exact Vesta revision, hardware, input characteristics, run counts and output checks with results. Keep private media and local paths out of commits.
 
-## LLM disclosure
+## LLM Disclosure
 
 OpenAI Codex assisted with the migration, scripts and documentation.
 
