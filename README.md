@@ -1,6 +1,6 @@
 # Vesta Benchmarking
 
-[![Vesta](https://img.shields.io/github/v/release/vesta-learning/vesta?label=Vesta)](https://github.com/vesta-learning/vesta/releases/latest) [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![subs2srs](https://img.shields.io/badge/subs2srs-C%23-7952b3)](benchmarking_against_subs2srs/subs2srs_source_code)
+[![Checks](https://github.com/vesta-learning/vesta-benchmarking/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/vesta-learning/vesta-benchmarking/actions/workflows/quality.yml) [![Vesta](https://img.shields.io/github/v/release/vesta-learning/vesta?label=Vesta)](https://github.com/vesta-learning/vesta/releases/latest) [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![subs2srs](https://img.shields.io/badge/subs2srs-C%23-7952b3)](benchmarking_against_subs2srs/subs2srs_source_code)
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat)](https://github.com/sponsors/pierspad) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee)](https://buymeacoffee.com/pierspad) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/pierspad)
 
@@ -14,7 +14,7 @@
 On Linux, install Git, Bash, stable Rust with Cargo, a C/C++ toolchain, pkg-config, OpenSSL development headers, FFmpeg with FFprobe, Mono with `mcs` and `mono`, and Python 3 with venv. The first build downloads Rust dependencies. The subs2srs sources are included.
 
 ```bash
-git clone https://github.com/vesta-learning/vesta.git
+git clone --branch v1.5.1 --depth 1 https://github.com/vesta-learning/vesta.git
 git clone https://github.com/vesta-learning/vesta-benchmarking.git
 cd vesta-benchmarking
 python3 -m venv .venv
@@ -23,6 +23,16 @@ python3 -m venv .venv
 ```
 
 The smoke test uses four subtitle cues from Vesta’s included Detour clip. Expect one verified native pair and five comparison rows, each with four audio clips, snapshots and videos. The script prints the result paths under `../vesta-benchmark-results/`. These tiny samples check correctness. Use repeated runs on longer media for speed measurements.
+
+## Published results
+
+[![Total generation time across eight films: Vesta saves about 95 minutes compared with subs2srs](https://raw.githubusercontent.com/vesta-learning/vesta/v1.5.1/docs/benchmark_totals.svg)](https://github.com/vesta-learning/vesta/blob/v1.5.1/docs/BENCHMARK_REPORT.md)
+
+**Eight films, 12,859 input subtitles, audio + snapshots + video clips.** On an AMD Ryzen 7 5800X at 16 workers, deck generation finished in **30 minutes** instead of **2 hours 6 minutes** with subs2srs — about **95 minutes saved (76%)**. A worker bounds concurrent media jobs rather than pinning CPU cores.
+
+subs2srs and Vesta use different encoding defaults and produce different card counts, so treat this as a practical runtime comparison rather than an equal-quality test. Separately, **480 native A/B runs** verified Rust WebP snapshot batching: **15.3% less total runtime** for audio + snapshots + `.apkg` with identical media and note fields.
+
+[Full report](https://github.com/vesta-learning/vesta/blob/v1.5.1/docs/BENCHMARK_REPORT.md) · [Native A/B measurements](https://github.com/vesta-learning/vesta/blob/v1.5.1/docs/BENCHMARK_NATIVE.md)
 
 ## Full measurements
 

@@ -1,0 +1,31 @@
+name: Benchmark checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash -n smoke.sh && bash -n benchmarking/snapshot_batch/run-benchmark.sh
+      - run: python3 -m compileall -q benchmarking benchmarking_against_subs2srs
+      - run: test -n "$(find benchmarking_against_subs2srs/subs2srs_source_code -name '*.cs' -print -quit)"
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-latest
+    concurrency: release-main
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts semantic-release@24.2.9
+      - run: ./node_modules/.bin/semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
